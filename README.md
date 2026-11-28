@@ -281,7 +281,7 @@ Sau khi cài dependency, chạy trong thư mục tương ứng:
 | Firmware OTA        | `python firmware/tests/test_ota_policy.py` và `python firmware/tests/test_ota_transfer.py` từ gốc repo |
 | Build firmware      | `pio run -c platformio.connected.ini -e esp32-s3-connected` trong `firmware/`                          |
 
-Một số host test firmware cần trình biên dịch C++ và thư viện PlatformIO. CI nằm tại [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Xem [mục lục kiểm thử](tests/README.md) để biết điều kiện và phạm vi từng bộ test. Test tự động không thay thế kiểm tra nguồn, cảm biến và cơ khí trên cửa thật.
+Một số host test firmware cần trình biên dịch C++ và thư viện PlatformIO. Xem [mục lục kiểm thử](tests/README.md) để biết điều kiện và phạm vi từng bộ test. Test tự động không thay thế kiểm tra nguồn, cảm biến và cơ khí trên cửa thật.
 
 ## Tài liệu
 

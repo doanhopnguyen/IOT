@@ -4,7 +4,7 @@ OTA: `FirmwareUpdateFlowTest` kiểm tra quyền phát hành, xác nhận của 
 
 Còi: `python firmware/tests/test_door_alarm.py` chạy các hàm production nhập sai PIN/khóa 30 giây và điều khiển GPIO với hardware giả; kiểm tra mở/đóng, đổi ngưỡng, reboot/NVS, setup/OTA, lỗi ghi và rollover. Kết quả phần cứng thật và cài đặt app ở [hướng dẫn còi cảnh báo](../docs/COI_CANH_BAO.md).
 
-Mã test nằm cạnh từng thành phần; thư mục này là mục lục và cách chạy toàn bộ. CI (`.github/workflows/ci.yml`) chạy cùng các lệnh này.
+Mã test nằm cạnh từng thành phần; thư mục này là mục lục và cách chạy toàn bộ trên máy phát triển.
 
 | Thành phần | Vị trí | Lệnh | Nội dung chính |
 |---|---|---|---|

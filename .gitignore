@@ -121,3 +121,6 @@ CLAUDE.md
 
 # Empty scaffolding markers are unnecessary for building the project.
 .gitkeep
+
+# GitHub workflows are kept locally only.
+/.github/workflows/
