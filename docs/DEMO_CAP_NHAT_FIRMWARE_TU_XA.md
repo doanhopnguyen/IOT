@@ -15,7 +15,7 @@ Cả hai môi trường xanh dương (`esp32-s3-connected`, `esp32-s3-ota-red`) 
 
 Các bản cùng chức năng. OTA giữ PIN, thẻ, vân tay, Wi-Fi và cấu hình cửa. Việc xóa dữ liệu để bàn giao là thao tác riêng, không nằm trong cập nhật OTA.
 
-Tệp để admin tải lên khi demo: [firmware-v2.0.7-demo.bin](../.local/releases/firmware-v2.0.7-demo.bin) (SHA-256 `485a1a75482a529ca40d1380eb8d4828301d7d07f1ddd63f074833d0ed407849`). Danh sách phiên bản, dung lượng và SHA-256: [firmware-manifest.json](../.local/releases/firmware-manifest.json). Chip đang chạy 2.0.6 thì cập nhật lên 2.0.7; OTA không cho hạ phiên bản.
+Tệp để admin tải lên khi demo: `.local/releases/firmware-v2.0.7-demo.bin`. Binary và `.local/releases/firmware-manifest.json` chỉ giữ cục bộ, không đi kèm bản clone. Chạy `scripts/build-ota-demo.ps1` từ gốc repo để tạo lại và lấy SHA-256 của bản build trong manifest. Chip đang chạy 2.0.6 thì cập nhật lên 2.0.7; OTA không cho hạ phiên bản.
 
 > [!NOTE]
 > Luồng mạng hiện hành (ESP32 nối thẳng broker và tải OTA qua Internet/HTTPS) theo bản bàn giao mới (ghi ch? n?i b?, ch? gi? c?c b? t?i `team-tailscale/HOP.md`). Mục 5 mô tả luồng này; các mục dùng IP LAN `10.18.0.194` ở tài liệu khác là bản cũ.
@@ -46,12 +46,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1 -Com
 
 Trên điện thoại bật Tailscale, mở Expo Go rồi nhập **`exp://100.111.90.116:8081`**. Nếu đã cài bản development build riêng, mở app theo hướng dẫn của bản đó.
 
-Web admin: **http://100.111.90.116:8080/admin/index.html**. Trên chính laptop cũng dùng được **http://127.0.0.1:8080/admin/index.html**. Tài khoản admin cũ ở [ADMIN_ACCESS.txt](../.local/ADMIN_ACCESS.txt).
+Web admin: **http://100.111.90.116:8080/admin/index.html**. Trên chính laptop cũng dùng được **http://127.0.0.1:8080/admin/index.html**. Tài khoản admin cũ ở `../.local/ADMIN_ACCESS.txt` (file cục bộ).
 
 ## 2. Chủ nhà thiết lập lại cửa
 
 1. Cấp nguồn cho ESP32. Bản bàn giao đã có danh tính sản phẩm và mã QR; **không cần đăng ký chip trong admin**.
-2. Trong app, đăng ký/đăng nhập **tài khoản chủ nhà thông thường**, chọn **Thêm thiết bị → Quét QR**. Quét QR trên cửa hoặc [ảnh QR sản phẩm](../.local/PRODUCT_QR_ESP32-80B54EC8149C.png).
+2. Trong app, đăng ký/đăng nhập **tài khoản chủ nhà thông thường**, chọn **Thêm thiết bị → Quét QR**. Quét QR trên cửa hoặc `../.local/PRODUCT_QR_ESP32-80B54EC8149C.png` (file cục bộ).
 3. Làm theo app để kết nối Wi-Fi cho cửa qua trang cấu hình của ESP32.
 4. **Sau khi Wi-Fi đã lưu và kết nối thành công: nhấn RESET/EN hoặc rút nguồn rồi cấp lại.** Chờ cửa online, sau đó bấm xác nhận đã khởi động lại trong app.
 5. Nhận cửa, đặt hai PIN khác nhau: PIN mở cửa và PIN quản trị.

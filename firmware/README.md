@@ -8,8 +8,8 @@ Firmware tích hợp mới, tham khảo dây/sketch trong `D:\BTLIOT`. TFT, touc
 
 1. Cài PlatformIO Core hoặc extension PlatformIO trong VS Code.
 2. Chuẩn bị gói cấp phát của đúng chip từ admin, giữ riêng khóa thiết bị và thông tin broker. Bản connected đọc cấu hình cấp phát trong NVS, không đọc `include/smartdoor_config.h` của bản legacy.
-3. Với chip đã cấp phát, upload firmware thông thường giữ NVS. Với chip mới, dùng `scripts/device_tool.py provision` theo [hướng dẫn máy phát triển](../docs/HUONG_DAN_MAY_PHAT_TRIEN.md). Không ghi trước Wi-Fi người mua.
-4. Đối chiếu [sơ đồ đấu nối](../docs/integration.md). Mặc định ST7789 theo phép thử đầy màn hình; đổi `LCD_ILI9341` theo module thực tế.
+3. Với chip đã cấp phát, upload firmware thông thường giữ NVS. Với chip mới, dùng `scripts/device_tool.py provision` theo [hướng dẫn cấp phát](../docs/DEMO_CAP_NHAT_FIRMWARE_TU_XA.md#7-chỉ-dành-cho-cấp-phát-một-chip-mới). Không ghi trước Wi-Fi người mua.
+4. Đối chiếu [phần cứng và sơ đồ chân](../hardware/README.md). Mặc định ST7789 theo phép thử đầy màn hình; đổi `LCD_ILI9341` theo module thực tế.
 5. Chạy trong thư mục `firmware`:
 
 ```powershell

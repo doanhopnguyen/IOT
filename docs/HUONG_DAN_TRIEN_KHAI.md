@@ -185,4 +185,4 @@ Các tùy chọn TLS đối chiếu theo [tài liệu cấu hình Mosquitto](htt
 
 `scripts/reset_demo.py` chỉ thao tác database riêng có tên `smart_access_dev_*` ghi trong `.local/runtime.json`; phải truyền đúng `--confirm-database`. Script xóa dữ liệu nghiệp vụ và tạo một admin có mật khẩu ngẫu nhiên mới trong `.local/ADMIN_ACCESS.txt`, giữ migration. Nó không tự xóa cảm biến hoặc flash ESP32. Bình thường hãy kiểm chứng reset thiết bị trước khi dùng script này. Nếu chỉ dọn backend khi phần cứng không phản hồi, phải ghi rõ reset cảm biến chưa xác minh; không coi đó là reset toàn bộ thành công. Không chạy trên database khác.
 
-Tệp kết quả kiểm thử riêng: `docs/KET_QUA_KIEM_THU.md`. Các mục chưa kiểm thử vật lý phải được hoàn thành trước khi lắp vào cửa sử dụng thực tế.
+Kết quả từng đợt kiểm thử được giữ cục bộ trong `docs/KET_QUA_KIEM_THU.md` (không đi kèm bản clone). Các mục chưa kiểm thử vật lý phải được hoàn thành trước khi lắp vào cửa sử dụng thực tế.

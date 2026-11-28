@@ -17,19 +17,6 @@ App hiện **Đang chờ cửa xác nhận…**, khóa hai nút trong lúc gửi
 
 Việc tắt chuông áp dụng cho sự cố đang phát chuông. Nếu đồng thời đang có cảnh báo cửa mở lâu, chuông của lần mở đó cũng được tắt đến khi cửa đóng. Một đợt sai PIN mới hoặc lần mở cửa kéo dài mới vẫn có thể báo chuông. Bộ đếm PIN được lưu về 0; chế độ tạm khóa được giữ sau reboot. Cấu hình servo khóa 0°, mở âm/dương, Wi-Fi, PIN, thẻ và vân tay được giữ nguyên khi nâng firmware.
 
-## Kiểm tra ngày 08/11/2026
-
-- Backend: **375 bài**, 365 đạt, 10 bài MySQL tùy chọn bỏ qua. Kiểm tra chủ cửa, CSRF, sai loại/trạng thái cảnh báo, cửa offline, gửi lặp, ACK đúng thiết bị/thông điệp, tạm khóa/gỡ khóa, không đóng cảnh báo khi lỗi; không tạo lại cảnh báo từ các lượt sai trước khi đã xử lý.
-- Mobile: **89/89 bài đạt**; typecheck đạt; lint 0 lỗi, 12 cảnh báo có sẵn.
-- **18 bộ firmware native đạt**. Motor, PIN, keypad và còi dùng logic production với phần cứng giả; kiểm tra hai lựa chọn, tắt/rearm chuông, lưu trạng thái, lệnh cũ, lỗi ghi/readback, khóa bàn phím trong tạm khóa, không báo chuông lại do cảm biến cửa rung/chập chờn sau khi đã tắt.
-- Giao diện 360/390 px: thông báo tồn tại sau 6 giây, hai lựa chọn, vô hiệu hóa khi chờ ACK, lỗi giữ nguyên cảnh báo, thao tác trong danh sách. API giả lập; không phát lệnh xuống phần cứng thật từ lượt thử giao diện.
-- Build bản chính **1.16.0**, demo **2.0.3-demo** và offline đạt. Binary/SHA-256: `.local/releases/firmware-manifest.json`.
-- ESP32 `ESP32-80B54EC8149C` được nạp **2.0.3-demo** qua COM5 và kiểm tra hash. INFO cuối lượt kiểm tra: servo v4 khóa 0°, mở +180°, Wi-Fi/MQTT kết nối, hai vân tay, không lỗi motor/lưu trữ. Không cố tình nhập PIN sai hoặc bật tạm khóa trên cửa thật để thử.
-- Backend mới chạy lại, health **READY**, API xử lý PIN đã hoạt động. Expo Go cần **Reload** để lấy giao diện mới.
-
-Bằng chứng và bản sao NVS trước nạp: `.local/pin-alert-20261108/`.
-## Popup dùng chung (08/11/2026)
+## Popup dùng chung
 
 App dùng một lớp Modal cho hộp thoại và popup khẩn cấp; khẩn cấp có ưu tiên cao nhất. Banner thường dùng lớp nổi cho phép thao tác bên dưới. Hộp thoại phía dưới giữ trạng thái nhưng không nhận thao tác khi popup cảnh báo đang hiện. Hai nút xử lý PIN tiếp tục chờ ACK từ thiết bị trước khi đóng cảnh báo.
-
-Kiểm tra 93/93 bài app đạt, typecheck đạt, lint 0 lỗi/12 cảnh báo có sẵn; xuất bundle Android thành công. Trình duyệt đã kiểm tra popup trên thiết lập cửa mới, hộp thoại camera lồng nhau và xác nhận gỡ camera; giữ nguyên dữ liệu đang nhập, xếp hàng ba thông báo, không tự tắt, thao tác PIN và màn hình 360/390 px, tablet, xoay ngang. API thử được giả lập, không phát lệnh tới cửa thật. Ảnh và log: `.local/notification-popup-20261108/`.

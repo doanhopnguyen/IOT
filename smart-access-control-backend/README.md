@@ -1,7 +1,7 @@
 ﻿# Smart Access Control IoT — Backend
 
 Backend Spring Boot, Maven, Spring Data JPA, MySQL, Flyway và Lombok, package gốc `com.smartaccess`.
-Đã có tài khoản/session/CSRF, Manager API, Face AI, điều khiển MQTT, đồng bộ quyền RFID/vân tay, ghi sự kiện offline chống trùng, quản trị thiết bị và WebSocket. Hướng dẫn tài khoản: [docs/account-api.md](docs/account-api.md); Manager API: [docs/manager-api.md](docs/manager-api.md); đấu nối và chạy toàn hệ thống: [../docs/integration.md](../docs/integration.md).
+Đã có tài khoản/session/CSRF, Manager API, Face AI, điều khiển MQTT, đồng bộ quyền RFID/vân tay, ghi sự kiện offline chống trùng, quản trị thiết bị và WebSocket. Hướng dẫn tài khoản: [docs/account-api.md](docs/account-api.md); Manager API: [docs/manager-api.md](docs/manager-api.md); đấu nối và chạy toàn hệ thống: [phần cứng và sơ đồ chân](../hardware/README.md).
 
 ## Khởi chạy
 

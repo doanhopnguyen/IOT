@@ -17,7 +17,7 @@ Nhìn từ mặt phím, cáp hướng xuống: chân 1 bên phải cạnh chấm
 | 7 | Hàng 2: 4/5/6/B | 8 |
 | 8 | Hàng 1: 1/2/3/A | 7 |
 
-Bàn phím thụ động không cần VCC/3V3/5V/GND. Không chuyển sang GPIO35/36/37 của N16R8 vì liên quan PSRAM; GPIO43/44 là đường UART. Trong firmware, thứ tự hàng trên xuống là `{7,8,11,12}`, cột trái sang phải là `{13,14,15,38}`. Các cảm biến khác theo [sơ đồ tích hợp](integration.md).
+Bàn phím thụ động không cần VCC/3V3/5V/GND. Không chuyển sang GPIO35/36/37 của N16R8 vì liên quan PSRAM; GPIO43/44 là đường UART. Trong firmware, thứ tự hàng trên xuống là `{7,8,11,12}`, cột trái sang phải là `{13,14,15,38}`. Các cảm biến khác theo [phần cứng và sơ đồ chân](../hardware/README.md).
 
 Để khớp UART vân tay trong firmware, đấu chéo: **TX cảm biến → GPIO17 (RX ESP32)**, **RX cảm biến → GPIO18 (TX ESP32)** và GND chung. GPIO16 không được khai báo cho UART vân tay. Nguồn cảm biến theo module thực tế và sơ đồ phần cứng đã thử.
 

@@ -6,11 +6,7 @@
 
 # Private runtime state: DB/broker credentials, factory bundles, QR labels,
 # flash backups, local tools, screenshots and verification logs
-/.local/*
-!/.local/releases/
-/.local/releases/*
-!/.local/releases/firmware-*.bin
-!/.local/releases/firmware-manifest.json
+/.local/
 /ui-screenshots/
 FACTORY_*.json
 ESP32-*.json
@@ -62,7 +58,8 @@ temp
 *.swo
 *~
 
-# Local editor/OS metadata; keep shared .vscode/settings.json
+# Local editor/OS metadata
+.vscode/
 .idea/
 *.iml
 .DS_Store
@@ -83,6 +80,38 @@ target/
 /docs/*_20??-??-??.md
 /docs/local-development.md
 /docs/verification.md
+
+# Historical workstation guides, phase reports and team deliverables.
+# Keep these files locally; shared setup instructions live in README.md.
+/docs/CHAY_DEMO_EXPO_GO_TU_DAU.md
+/docs/CHAY_DU_AN_LOCAL.md
+/docs/CHAY_LAI_SAU_RESET_TAILSCALE.md
+/docs/CHAY_TU_DAU_TAILSCALE.md
+/docs/HUONG_DAN_MAY_PHAT_TRIEN.md
+/docs/DIEU_CHINH_NGHIEP_VU_SAN_PHAM.md
+/docs/KET_QUA_KIEM_THU.md
+/docs/SMART_DOOR_FIX_REPORT.md
+/docs/TONG_QUAN_KY_THUAT.md
+/docs/FLOW_HE_THONG.md
+/docs/integration.md
+/IOT_mobile/docs/access-history.md
+
+# Local handoffs, tool output and merge/editor backups.
+/handoffs/
+/artifacts/
+/playwright-report/
+/test-results/
+.cache/
+*.bak
+*.orig
+*.rej
+
+# Assistant instructions, session state and local code indexes.
+AGENTS.md
+CLAUDE.md
+.agents/
+.codex/
+.codegraph/
 
 # Machine-local assistant configuration and native build caches.
 .claude/

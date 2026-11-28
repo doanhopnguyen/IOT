@@ -32,26 +32,4 @@ Backend dùng cùng ngưỡng `pinFailureLimit` cho cảnh báo sai PIN trên ap
 
 **GPIO5**, active-HIGH, không trùng TFT/cảm ứng, RC522, UART vân tay, servo, reed hoặc HX-543 trong sơ đồ hiện tại. Còi chủ động được bật/tắt theo nhịp, không cần chiếm kênh PWM của servo.
 
-Ở lượt thử bàn, người dùng xác nhận nối **còi (+) → GPIO5, còi (−) → GND** và đã nghe tiếng còi. GPIO này vẫn chỉ cung cấp mức 3.3V; lượt thử không đo dòng tiêu thụ hoặc xác nhận khả năng chịu tải lâu dài. Với còi dùng nguồn 5V qua driver, GPIO5 là tín hiệu điều khiển, nguồn driver và ESP32 dùng GND chung; xem [sơ đồ tích hợp](integration.md).
-
-## Bản phát hành còi ban đầu (lịch sử)
-
-- Bản chính, nền nút đỏ: **1.14.0**, [firmware-base-1.14.0.bin](../.local/releases/firmware-base-1.14.0.bin).
-- Bản demo, nền nút đen: **2.0.1-demo**, [firmware-v2.0.1-demo.bin](../.local/releases/firmware-v2.0.1-demo.bin).
-- Admin nhập đúng phiên bản **2.0.1-demo** khi phát hành tệp mới. Không dùng phiên bản 2.0.0-demo cho tệp này; các bản phát hành không được ghi đè.
-- Build cả hai: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-ota-demo.ps1`.
-- Backend cần migration **V7** (thêm `access_units.pin_failure_limit`) và app cần tải lại source mới. Expo Go: Reload sau khi khởi động dịch vụ; APK cũ cần build lại để có ô cài ngưỡng mới.
-
-## Kiểm thử ngày 08/11/2026
-
-- **360/360** bài backend, gồm MySQL; migration V7 đạt, không skip.
-- **86/86** bài app; TypeScript đạt, lint 0 lỗi và 12 cảnh báo có sẵn.
-- **18/18** nhóm firmware host. Bài mới chạy trực tiếp `denyPin()`, `expirePinLockout()` và `pollDoorAlarm()` của production với phần cứng giả: ngưỡng 1/3/5/10, nhịp HIGH/LOW, khóa đủ 30 giây, mở/đóng, đổi thời gian đang mở, hai cảnh báo đồng thời, bounce, setup/OTA, lỗi NVS và tràn `millis()`.
-- API thật → MQTT thật → telemetry: chủ cửa chỉnh 3/10 lần và 10 giây được đồng bộ; tài khoản khác bị chặn; giá trị ngoài khoảng bị từ chối; telemetry hỏng bị bỏ qua. Thiết bị MQTT của bài này là fixture riêng, đã xóa sau test.
-- Giao diện trình duyệt 360/390 px: lưu đúng JSON, chặn ngưỡng 11, đợi cả ngưỡng PIN và thời gian mở cửa được báo lại mới hiện Đã đồng bộ.
-- ESP32 COM5 đã phát cả hai mẫu nhịp trên GPIO5, đọc lại **12 chuyển mức, 0 sai lệch**. Người dùng xác nhận **có nghe tiếng còi**. Điều kiện sai PIN/mở cửa của chương trình thử tạm được mô phỏng; chương trình không chạm servo hoặc NVS.
-- Đã build bản chính, demo và offline. Bản demo **2.0.1-demo** đã được nạp USB và đọc lại phiên bản/QR; sau đó nạp lại bản chính **1.14.0**.
-
-Sau kiểm thử, giữ nguyên danh tính/QR, cấu hình và dữ liệu trên chip trước lượt sửa này. Chip trước lượt sửa đang chưa có chủ/Wi-Fi/PIN; sau lượt sửa vẫn ở trạng thái đó. Không xóa flash, không nhận thử cửa hoặc làm lại QR. Phần mềm thử còi tạm đã được thay bằng firmware chính.
-
-Bằng chứng: [GPIO thực](../.local/buzzer-20261108/hardware-test.log), [kết quả API/MQTT](../.local/buzzer-20261108/api-result.json), [giao diện cài đặt](../.local/buzzer-20261108/alarm-settings-390.png).
+Ở lượt thử bàn, người dùng xác nhận nối **còi (+) → GPIO5, còi (−) → GND** và đã nghe tiếng còi. GPIO này vẫn chỉ cung cấp mức 3.3V; lượt thử không đo dòng tiêu thụ hoặc xác nhận khả năng chịu tải lâu dài. Với còi dùng nguồn 5V qua driver, GPIO5 là tín hiệu điều khiển, nguồn driver và ESP32 dùng GND chung; xem [phần cứng và sơ đồ chân](../hardware/README.md).

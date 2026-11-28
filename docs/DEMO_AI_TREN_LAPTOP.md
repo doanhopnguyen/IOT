@@ -12,7 +12,7 @@ Mã `SD-…` chỉ giúp chọn đúng cửa, không phải mật khẩu. Mã nh
 
 Mobile chạy bằng **Expo Go**, không cần cài APK riêng. Xem [cách mở app bằng Expo Go](CHAY_EXPO_GO.md). Việc ghép laptop và tự chạy AI hoạt động với app mở trong Expo Go.
 
-1. Khởi động broker, backend và dịch vụ trích xuất khuôn mặt theo [hướng dẫn hệ thống](CHAY_TU_DAU_TAILSCALE.md). Khi kiểm tra hôm nay, các model nhận diện và xác minh người thật đã có trên laptop.
+1. Khởi động broker, backend và dịch vụ trích xuất khuôn mặt theo [hướng dẫn khởi chạy](../README.md#khởi-chạy). Khi kiểm tra hôm nay, các model nhận diện và xác minh người thật đã có trên laptop.
 2. Nhấp đúp **`Smart Door AI.cmd`** ở `D:\DEV\IOT`. Hoặc chạy:
 
    ```powershell

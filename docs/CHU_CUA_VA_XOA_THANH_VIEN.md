@@ -1,6 +1,6 @@
 # Thẻ/vân tay của chủ cửa và xóa thành viên
 
-Cập nhật 07/11/2026; cần backend mới và firmware **1.5.0**. Bản này đã được build, nạp vào ESP32 COM5 và khởi động backend trên máy hiện tại. Tải lại app và đăng nhập lại sau khi backend khởi động lại.
+Luồng này cần backend và firmware hỗ trợ đồng bộ credential và xác nhận xóa thành viên. Xem [hướng dẫn firmware](../firmware/README.md) để build và nâng cấp.
 
 ## Chủ cửa tự đăng ký
 
@@ -24,12 +24,3 @@ Khi chip offline, bộ nhớ chip chỉ thay đổi được lúc chip kết n�
 Mỗi cửa xử lý một lần xóa thành viên tại một thời điểm. Đăng ký thẻ/vân tay mới và khôi phục quyền của người đang xóa bị chặn trong lúc chờ. ESP32 lưu số thứ tự xóa đã hoàn tất để bản tin cũ không xóa nhầm ô vừa được tái sử dụng.
 
 Thẻ NFC/RFID được xóa khỏi danh sách cho phép trên ESP32; mẫu vân tay được xóa khỏi bộ nhớ cảm biến. Firmware cũ không thực hiện giao thức này nên phải nâng cấp trước khi dùng.
-
-## Kiểm tra đã chạy
-
-- Backend: 274 ca được phát hiện, **264 chạy đạt**, 10 ca MySQL tùy chọn được bỏ qua; JAR build thành công. Có 7 bài tích hợp H2 cho quyền chủ cửa, chờ xóa offline, ACK sai/thất bại, xóa đúng cửa, giữ lịch sử, bảo vệ slot dùng lại và ACK đăng ký đến muộn.
-- Mobile: typecheck đạt, **41/41 test đạt**, lint 0 lỗi và 13 cảnh báo hiện có.
-- Firmware: build/upload đạt; 4 chương trình kiểm tra native đạt, gồm chạy chính hàm xóa thành viên với ArduinoJson thật và cảm biến/NVS giả lập lỗi.
-- Sau upload: đọc lại `firmware=1.5.0`; UID, generation, số byte config, cờ PIN và số mẫu vân tay khớp trước upload. Backend READY.
-
-Log: `.local/member-credentials-20261107/`. Chưa dùng mẫu vân tay hoặc thẻ thật của người dùng để thực hiện một lượt xóa thành viên trên phần cứng trong phiên này; kiểm tra phần cứng dùng hàm production với lỗi giả lập và nạp firmware thật.

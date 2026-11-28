@@ -26,18 +26,8 @@ App nhân đôi góc hiển thị trước khi quay thử/lưu và chia đôi gi
 
 Nếu cửa từng lưu chiều khác, app yêu cầu đóng cửa, nhập góc dương mới rồi lưu. Không tự đổi cấu hình chỉ vì mở màn hình. Wi-Fi, PIN, thẻ, vân tay, thông báo popup và chế độ tạm khóa giữ nguyên.
 
-## Kiểm tra ngày 08/11/2026
-
-- **95/95** bài mobile đạt; typecheck đạt; lint 0 lỗi, 12 cảnh báo có sẵn.
-- Kiểm tra quy đổi đủ mọi giá trị lệnh 0–180, kể cả giá trị lẻ, để xem/lưu lại không làm lệch vị trí cũ.
-- Giao diện 360/390/768 px: đọc mức 180 thành 90 mà không phát lệnh; giới hạn 0/90, chặn góc âm/ngoài khoảng, bước 5° mới gửi mức 10 cũ; thử khóa gửi đúng 0; lưu 67.5° giữ giá trị 135; chỉ gửi chiều dương.
-- API kiểm thử giao diện được giả lập, không phát lệnh quay lên cửa thật. Ảnh, JSON lệnh và log nằm tại `.local/servo-demo90-20261108/`.
 ## Setup trực tiếp trên chip
 
 Vào ADMIN → SERVO SETUP: tiêu đề `SERVO 0-90 DEG`, khóa cố định 0°, góc mở chỉ dương. `DECREASE 5` / `INCREASE 5` giảm/tăng 5° và dừng tại 0°/90°. Giảm là quay về mốc khóa, không chọn góc âm. `GUIDED LOCK / OPEN SETUP` vẫn yêu cầu TEST rồi CONFIRM riêng cho khóa và mở; góc trên màn hình căn chỉnh, lệnh vừa chạy và trang STATUS dùng cùng thang với app. Giá trị lẻ cũ như 135 hiển thị 67.5°.
 
 Cấu hình âm cũ được đánh dấu `--`, yêu cầu căn chỉnh lại bằng guided setup; không tự đổi chiều hoặc ghi đè khi xem. PWM, giao thức MQTT và NVS v4 giữ nguyên. Góc hiển thị theo profile cửa demo, không phải số đo từ cảm biến vị trí servo.
-
-Kiểm thử bổ sung: 19 bộ native firmware, gồm mã vẽ TFT thật với toàn bộ 181 giá trị lệnh, kiểm tra nút và độ dài chữ; motor task thật xác nhận bước 5° mới tương ứng 10 đơn vị lệnh và giữ các liên động cửa.
-
-Đã build connected 1.17.0, demo 2.0.4-demo và offline; nạp demo qua COM5 ngày 08/11/2026. INFO sau nạp xác nhận firmware 2.0.4-demo, Wi-Fi/MQTT kết nối, giữ openAngle=180 (hiển thị 90°), lockAngle=0, direction=1, NVS v4, 2 vân tay và PIN; không lỗi motor/storage. Boot không phát lệnh servo. Log và bản sao NVS trước nạp ở `.local/servo-tft90-20261108/`; binary và manifest ở `.local/releases/`.

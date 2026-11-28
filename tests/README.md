@@ -29,7 +29,7 @@ Chạy `python firmware/tests/test_servo_preview.py` để kiểm tra motor task
 
 - Độ trễ lệnh: mở cửa từ xa ~30 lần rồi `python scripts/measure_nfr.py --since <giờ bắt đầu>` → bảng p50/p95/max.
 - Bảo mật broker: `python scripts/broker_security_check.py --host <IP> --port 1884 --uid <UID thiết bị>` → không cho kết nối ẩn danh/sai mật khẩu, thiết bị không đọc/ghi topic của thiết bị khác.
-- Kết quả và nhận xét ghi vào `docs/KET_QUA_KIEM_THU.md`.
+- Kết quả và nhận xét từng đợt ghi vào `docs/KET_QUA_KIEM_THU.md` (chỉ giữ cục bộ, không đi kèm bản clone).
 
 ## Kiểm tra xóa Wi-Fi trên chip chưa nhận
 

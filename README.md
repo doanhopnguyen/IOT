@@ -194,7 +194,7 @@ Kiểm tra `upload_port` và `monitor_port` trong `platformio.connected.ini`; c�
 | `esp32-s3-ota-red` | `2.0.6-demo` | Không bật cờ nút đen |
 | `esp32-s3-ota-black` | `2.0.7-demo` | Bật `FW_DEMO_BLACK_BUTTONS` |
 
-Từ gốc repo, `powershell -ExecutionPolicy Bypass -File scripts/build-ota-demo.ps1` build cả bốn bản, kiểm tra dấu nhận diện/phiên bản rồi xuất `.bin` và `firmware-manifest.json` vào `.local/releases/`. Script không nạp USB hay tự phát hành firmware lên backend.
+Từ gốc repo, `powershell -ExecutionPolicy Bypass -File scripts/build-ota-demo.ps1` build cả bốn bản, kiểm tra dấu nhận diện/phiên bản rồi xuất `.bin` và `firmware-manifest.json` vào `.local/releases/`. Các file đầu ra chỉ giữ cục bộ, không đi kèm bản clone; cần chạy script để tạo lại. Script không nạp USB hay tự phát hành firmware lên backend.
 
 ### 5. Camera nhận diện khuôn mặt
 
@@ -224,7 +224,7 @@ Nếu chạy backend trực tiếp, dịch vụ trích xuất mẫu có thể ch
 4. **Chủ cửa:** đặt PIN, hoàn tất hiệu chỉnh theo app/màn hình thiết bị, chỉnh servo theo cơ khí thực tế.
 5. **Chủ cửa:** thêm thành viên, đăng ký thẻ/vân tay/khuôn mặt và cấp quyền sử dụng.
 
-Chi tiết: [QR và thiết lập](docs/QUET_QR_VA_THIET_LAP.md), [app và Wi-Fi](docs/THIET_LAP_APP_VA_WIFI.md), [căn góc servo](docs/CAN_GOC_SERVO.md). Các máy khác mạng xem [Tailscale và gateway](docs/CHAY_TU_DAU_TAILSCALE.md).
+Chi tiết: [QR và thiết lập](docs/QUET_QR_VA_THIET_LAP.md), [app và Wi-Fi](docs/THIET_LAP_APP_VA_WIFI.md), [căn góc servo](docs/CAN_GOC_SERVO.md).
 
 ## Cập nhật firmware OTA
 
@@ -287,18 +287,22 @@ Một số host test firmware cần trình biên dịch C++ và thư viện Plat
 
 | Chủ đề                | Tài liệu                                                                                                                                  |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Kiến trúc / nghiệp vụ | [Tổng quan kỹ thuật](docs/TONG_QUAN_KY_THUAT.md), [Luồng hệ thống](docs/FLOW_HE_THONG.md)                                                 |
-| Triển khai            | [Hướng dẫn triển khai](docs/HUONG_DAN_TRIEN_KHAI.md), [Môi trường phát triển](docs/HUONG_DAN_MAY_PHAT_TRIEN.md)                           |
+| Kiến trúc / nghiệp vụ | [Luồng sản phẩm](docs/LUONG_SAN_PHAM.md)                                                 |
+| Triển khai            | [Hướng dẫn triển khai](docs/HUONG_DAN_TRIEN_KHAI.md), [hướng dẫn khởi chạy](README.md#khởi-chạy)                           |
 | Phần cứng / firmware  | [Phần cứng](hardware/README.md), [Firmware](firmware/README.md)                                                                           |
 | API                   | [Tài khoản](smart-access-control-backend/docs/account-api.md), [Quản lý cửa](smart-access-control-backend/docs/manager-api.md)            |
 | App                   | [README app](IOT_mobile/README.md), [Thiết lập Wi-Fi](docs/THIET_LAP_APP_VA_WIFI.md)                                                      |
 | Vận hành              | [Còi cảnh báo](docs/COI_CANH_BAO.md), [Xử lý sai PIN](docs/XU_LY_CANH_BAO_PIN.md), [Khóa từ xa và tự động](docs/KHOA_TU_XA_VA_TU_DONG.md) |
-| Kiểm thử              | [Hướng dẫn test](tests/README.md), [Kết quả ghi nhận](docs/KET_QUA_KIEM_THU.md)                                                           |
+| Kiểm thử              | [Hướng dẫn test](tests/README.md)                                                           |
 
 ### Quy ước lưu trên Git
 
-Giữ mã nguồn, cấu hình mẫu, migration, test, README và hướng dẫn kỹ thuật dùng chung. `.gitignore` loại dependency, build, log, file tạm, secret và cấu hình máy cá nhân. Kế hoạch trong `docs/superpowers/`, bàn giao riêng trong `docs/team-tailscale/` và ghi chú theo ngày dạng `docs/*_YYYY-MM-DD.md` chỉ giữ cục bộ.
+Giữ mã nguồn, cấu hình mẫu, migration, test, dependency lockfile, README và hướng dẫn kỹ thuật dùng chung để có thể cài đặt và build từ bản clone mới.
 
-Cache native (`.gradle/`, `.kotlin/`, `.cxx/`), marker `.gitkeep` và ghi chú phiên chạy/kết quả cũ (`docs/local-development.md`, `docs/verification.md`) cũng được bỏ qua. Giữ dependency lockfile để tái lập bản cài đặt.
+Toàn bộ `.local/` chỉ giữ trên máy, bao gồm firmware `.bin`, manifest, bản sao lưu, dữ liệu chạy và kết quả kiểm tra. Tạo lại firmware bằng `scripts/build-ota-demo.ps1`; nếu cần phân phối bản build, đính kèm vào GitHub Releases.
 
-Các ghi chú nội bộ không thuộc bộ tài liệu của bản clone mới. Không đưa `.env`, `.local/`, bundle cấp phát, QR chứa thông tin kích hoạt hoặc khóa thiết bị lên Git. Khi triển khai ngoài LAN, cấu hình HTTPS, MQTT TLS và quyền truy cập phù hợp.
+`.gitignore` cũng bỏ qua dependency, build, cache, log, file tạm, secret, cấu hình editor/agent (`.vscode/`, `.agents/`, `.codex/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`) và chỉ mục `.codegraph/`.
+
+Kế hoạch trong `docs/superpowers/`, bàn giao riêng trong `docs/team-tailscale/`, ghi chú theo ngày, báo cáo kiểm thử/sửa lỗi, bản thiết kế/tổng hợp cũ và hướng dẫn gắn với máy hoặc đợt demo cũ chỉ giữ cục bộ theo danh sách trong `.gitignore`. Giữ báo cáo `BÁO CÁO IOT.pdf` trong Git. Tài liệu gửi nhóm mới nên lưu dưới `.local/handoffs/`; bản nháp và file làm việc của agent nên lưu dưới `.local/` hoặc `tmp/`.
+
+Không đưa `.env`, bundle cấp phát, QR chứa thông tin kích hoạt hoặc khóa thiết bị lên Git. Chỉ thêm `.gitignore` không loại file đã được theo dõi: dùng `git rm --cached -- <đường-dẫn>` để giữ file trên máy và bỏ khỏi các commit tiếp theo.

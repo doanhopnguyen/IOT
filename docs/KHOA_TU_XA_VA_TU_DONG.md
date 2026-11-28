@@ -58,14 +58,3 @@ Trong phần góc servo:
 6. Đổi góc trên chip và kiểm tra app; sau đó lưu góc từ app, reboot chip và kiểm tra góc được giữ.
 
 Sau nâng cấp/reboot, firmware giữ góc/PIN/thẻ/vân tay nhưng không tự phát lệnh servo chỉ vì vừa khởi động. Bắt đầu bằng một thao tác mở/khóa được xác thực để thử chu kỳ mới.
-
-## Kiểm chứng ngày 07/11/2026
-
-- Backend: 299 bài, 289 đạt, 10 bài MySQL tùy chọn bỏ qua; `mvn package` thành công. Bao gồm quyền khóa, ACK/audit, TTL 10 giây không retained, cập nhật thời gian/chế độ, telemetry và các hồi quy hiện có.
-- Mobile: 65/65 bài đạt, typecheck đạt, lint 0 lỗi/12 cảnh báo có sẵn. Android bundle Expo Go chứa điều khiển khóa, chế độ hẹn giờ và đồng bộ góc.
-- 9 bộ host test firmware đạt. Hàm motor thật được kiểm tra với phần cứng giả lập; bao gồm cả hai chế độ, hẹn giờ, bộ đếm tràn, cảm biến chưa đóng, lệnh chờ, góc sai, lỗi lưu và tránh di chuyển khi boot.
-- Firmware 1.8.0 build/upload thành công, flash kiểm tra hash. Chip giữ PIN, 1 thẻ, 1 vân tay, hiệu chỉnh, generation 2 và góc khóa/mở **5°/245°**, hành trình **360°**.
-- MySQL thực áp dụng migration V4; số tài khoản/cửa/credential trước và sau giữ nguyên. Góc, thời gian và chế độ trong telemetry backend khớp chip.
-- Sau nạp, INFO xác nhận `motorCommanded=0`, `lastServoAngle=-1`: lần xác minh không tự thử mở/khóa cơ khí. Phần chuyển động thật và phản hồi cảm biến cần thực hiện theo kịch bản trên.
-
-Log và kết quả nằm trong `.local/lock-sync-*`; `.local/lock-sync-result.json` chỉ có thông số và kết quả kiểm tra, không chứa PIN hoặc mật khẩu.
