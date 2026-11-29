@@ -75,7 +75,6 @@ Tham khảo: [PubSubClient](https://github.com/knolleary/pubsubclient/tree/v2.8)
 
 - Từ 1.18.0 / 2.0.5-demo, DOOR_LOCK từ app đưa servo về góc khóa ngay, không chờ cảm biến. Tự khóa và thao tác khóa tại TFT vẫn giữ chính sách hiện tại. Không thay đổi PWM hoặc NVS.
 
-
 - Từ 2.0.6-demo, bản OTA không bật cờ nền nút đen nên nút trở về nền mặc định (xanh dương trên chip thật).
 
 - Từ 2.0.7-demo, bản OTA bật lại nền nút đen (FW_DEMO_BLACK_BUTTONS), cùng chức năng với 1.18.0. Build bằng môi trường esp32-s3-ota-black trong platformio.connected.ini.
@@ -99,9 +98,11 @@ cờ màu áp dụng cho bàn phím PIN và các nút TFT dùng chung hàm vẽ 
 Giữ cấu hình broker Tailscale Funnel, bố cục phân vùng và chức năng của 2.1.1.
 
 Trong admin, tạo bản phát hành phiên bản `2.1.2`, phần cứng `esp32s3-n16r8`:
+
 - OTA: `.local/releases/firmware-2.1.2.bin`.
 - Nạp ban đầu: `.local/releases/factory-2.1.2.bin`.
 
 Để thử OTA, giữ thiết bị đang chạy 2.1.1 online, đã thiết lập xong, cửa đóng/khóa và không có tác vụ đang chạy,
 sau đó gửi cập nhật 2.1.2. Sau reboot, kiểm tra phiên bản báo về là `2.1.2`, bàn phím chuyển nền đen
 và PIN/thẻ/vân tay/cấu hình đã lưu vẫn hoạt động. Không dùng factory image cho OTA.
+// test
