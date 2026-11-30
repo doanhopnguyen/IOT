@@ -1,4 +1,10 @@
-﻿# Smart Door — Hệ thống kiểm soát ra vào thông minh
+﻿> [!IMPORTANT]
+> **BÁO CÁO ĐỒ ÁN IOT — NHÓM 9**
+>
+> Kính mời thầy xem **[BÁO CÁO NHÓM 9.pdf](report/B%C3%81O%20C%C3%81O%20NH%C3%93M%209.pdf)**.
+> File báo cáo nằm trong thư mục `report/`. Thầy có thể mở liên kết trên để xem trực tiếp trên GitHub hoặc tải bản PDF.
+
+# Smart Door — Hệ thống kiểm soát ra vào thông minh
 
 Smart Door là dự án IoT mở cửa bằng **PIN, thẻ RFID, vân tay, nhận diện khuôn mặt và lệnh từ xa**. ESP32-S3 vận hành phần cứng; backend quản lý tài khoản, quyền truy cập, cấu hình và lịch sử; app giúp chủ cửa thiết lập, giám sát và sử dụng hệ thống.
 
@@ -41,6 +47,41 @@ flowchart LR
 Khi người dùng xóa khuôn mặt, các yêu cầu liên quan được đánh dấu `REVOKED` và app hiển thị trạng thái đã xóa. Màn hình chủ cửa duyệt khuôn mặt ưu tiên yêu cầu chờ duyệt, sau đó đã duyệt, đã thu hồi; trong mỗi nhóm, yêu cầu có ID mới hơn được hiển thị trước.
 
 ## Cấu trúc dự án
+
+Các thư mục chính trong repository:
+
+```text
+IOT/
+├── report/
+│   └── BÁO CÁO NHÓM 9.pdf          # Báo cáo đồ án IoT của nhóm 9
+├── firmware/                       # Chương trình điều khiển ESP32-S3
+│   ├── connected_door/             # Kết nối mạng, đồng bộ và cập nhật OTA
+│   ├── offline_door/               # Xử lý hoạt động cửa tại thiết bị
+│   ├── include/                    # Cấu hình và các hàm dùng chung
+│   ├── maintenance/                # Firmware bảo trì
+│   ├── factory_wipe/               # Firmware xóa dữ liệu thiết bị
+│   └── tests/                      # Kiểm thử firmware
+├── smart-access-control-backend/   # Máy chủ Spring Boot và API
+│   ├── src/                        # Mã nguồn, tài nguyên và kiểm thử backend
+│   ├── database/                   # Script khởi tạo cơ sở dữ liệu
+│   └── docs/                       # Tài liệu API backend
+├── IOT_mobile/                     # Ứng dụng Expo / React Native
+├── admin-web/                      # Giao diện web quản trị
+├── face-node/                      # Camera laptop và xử lý khuôn mặt
+├── hardware/                       # Linh kiện và hướng dẫn đấu nối
+├── infra/
+│   └── mosquitto/                  # Cấu hình MQTT broker, ACL và TLS
+├── deployment/                     # Cấu hình triển khai Docker Compose
+│   └── team/                       # Bộ máy chủ tích hợp Face API
+├── scripts/                        # Công cụ khởi chạy, cấp phát và build
+├── tests/                          # Hướng dẫn kiểm thử toàn hệ thống
+├── docs/                           # Hướng dẫn sử dụng và tài liệu kỹ thuật
+├── diagram/                        # Sơ đồ phần cứng và vòng đời thiết bị
+├── ui-screenshots/                 # Ảnh chụp giao diện
+├── Smart Door AI.cmd               # Launcher trên Windows
+└── README.md                       # Giới thiệu và hướng dẫn dự án
+```
+
 
 | Đường dẫn                                         | Vai trò                                                 |
 | ------------------------------------------------- | ------------------------------------------------------- |
